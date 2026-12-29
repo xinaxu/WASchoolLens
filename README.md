@@ -11,15 +11,15 @@ All data comes directly from the [OSPI Washington State Report Card](https://osp
 ---
 
 
-> This is a modified fork of [priyde/WASchoolLens](https://github.com/priyde/WASchoolLens) by Priyank A Deshmukh. It adds every school year since 2014-15 and a three-year average.
-
-Site: https://xinaxu.github.io/WASchoolLens/
-
 ## Coverage
 
 12 districts: Lake Washington, Bellevue, Northshore, Issaquah, Seattle, Shoreline, Edmonds, Everett, Snohomish, Riverview, Renton and Mercer Island. School years 2014-15 to 2025-26.
 
 The **Data year** menu switches between single years and the three-year average, which is the default.
+
+**Rank by** picks ELA or Math as the subject that orders schools. Each table has a **Columns** menu; Science and Enrollment start hidden in Test scores, and choices are remembered in the browser.
+
+The Leaderboard ranks only the districts listed here, and leaves out test scores with under 80% participation.
 
 ---
 
@@ -64,23 +64,6 @@ python3 -m unittest discover tests
 ```
 
 When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has one dataset per year, so add its id to `SOURCES`; 2025-26 discipline was not out on 2026-12-29.
-
-`.github/workflows/ci.yml` tests every pull request and deploys `main` to GitHub Pages.
-
-## Data notes & methodology
-
-- **Three-year average**: the plain mean of 2023-24, 2024-25 and 2025-26, each year counting equally. A metric not yet published for the newest year uses the three latest published years (discipline: 2022-23 to 2024-25). Values with fewer years are marked, e.g. "2y". Only schools open in the newest year are listed. For growth it is the mean of yearly medians.
-- **Proficiency**: percent of *tested* students at "Consistent Grade Level Knowledge And Above" on the Smarter Balanced Assessment (ELA/Math, grades 3-8 and 10) and WCAS (Science, grades 5/8/11). WA-AIM is excluded. OSPI used to divide by students *expected* to test and [republished](https://data.wa.gov/d/9fjj-2374) its files with the new denominator in 2026, so 2024-25 scores differ from older copies of this site, a lot where many students skipped the test. Scores with under 80% participation are marked ⚠.
-- **Older science**: 2014-15 to 2016-17 use MSP/HSPE, or the Biology end-of-course exam for high schools. Not comparable with WCAS.
-- **COVID-19**: no state tests in 2019-20; 2020-21 scores come from tests given in fall 2021. No growth data from 2019-20 to 2021-22.
-- **SGP**: median Student Growth Percentile, grades 4-8, spring administrations. 1-33 = low growth, 34-66 = typical, 67-99 = high growth.
-- **KG Ready%**: WaKIDS, percent of kindergartners ready in all 6 developmental domains. Reporting the language and literacy domains is optional for districts, which can affect this number.
-- **Attendance%**: SQSS Regular Attendance, percent of students attending 90%+ of days (fewer than 2 absences per month).
-- **Graduation**: Four-Year adjusted cohort rate.
-- **Pipeline join key**: all data sources are joined on `SchoolCode` (an OSPI integer identifier), not school name strings, for robustness against naming variations and renames.
-- **WaKIDS bridge**: the WaKIDS file lacks `SchoolCode`, so it is joined via a `SchoolOrganizationId` to `SchoolCode` bridge table built from the same year's enrollment file.
-- **Privacy suppression**: OSPI redacts small student groups (N<10) and applies top/bottom range capping. Suppressed values appear as dashes, or with ≤ / ≥ when only a bound is published. An average uses the bound as that year's value and keeps the sign.
-- **Feeder chains**: sourced from official district feeder pattern documents and boundary maps. Geographic splits, where an elementary school's attendance boundary is divided between two middle or high schools, are shown as separate rows with explanatory notes.
 
 ---
 
